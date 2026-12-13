@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eleven months of us</title>
+<meta name="description" content="A small anniversary blog and photo wall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  --paper:#FBF4F1; --ink:#2B1736; --soft:#6B5675; --peach:#F6C9C0; --butter:#F3DE96; --sea:#2F6B5E; --line:#E6D3D0;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--paper:#1E1226;--ink:#F7E9E4;--soft:#B9A4C2;--peach:#E49A8E;--butter:#E8CF7B;--sea:#7CC4B1;--line:#3A2748}
+}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#1E1226;--ink:#F7E9E4;--soft:#B9A4C2;--peach:#E49A8E;--butter:#E8CF7B;--sea:#7CC4B1;--line:#3A2748}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:1.2rem;line-height:1.65}
+main{max-width:64rem;margin:0 auto;padding:4rem 1.5rem 7rem}
+.text{max-width:40rem}
+h1,h2,summary,button{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+h1{font-size:clamp(3.4rem,15vw,7rem);line-height:.92;font-weight:800;letter-spacing:-.03em;margin:0 0 1.5rem}
+.lede{color:var(--soft);font-style:italic;max-width:30rem;margin:0 0 2.5rem}
+.song{margin:0 0 2.5rem}
+.song a{display:inline-block;padding:.6rem 1.3rem;border-radius:999px;background:var(--butter);color:#2B1736;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:1.05rem;text-decoration:none}
+.song a:hover{outline:3px solid var(--ink);outline-offset:3px}
+.hero{margin:0 0 3rem;max-width:26rem}
+.hero img{display:block;width:100%;height:auto;border-radius:6px}
+.dots{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 .9rem;padding:0;list-style:none}
+.dots li{width:2rem;height:2rem;border-radius:50%;background:var(--peach)}
+.dots li:nth-child(11){background:var(--butter);outline:3px solid var(--ink);outline-offset:3px}
+.dots li:nth-child(12){background:none;border:2px dashed var(--soft)}
+.dotnote{color:var(--soft);font-size:1rem;margin:0 0 4rem}
+h2{font-size:1.1rem;font-weight:500;color:var(--soft);margin:0 0 .5rem}
+details{border-top:1px solid var(--line);padding:1.1rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:1.6rem;font-weight:800;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sea);font-weight:500;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:focus-visible,.wall button:focus-visible,button:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:4px}
+.when{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:400;font-size:1rem;color:var(--soft)}
+.post p{margin:1rem 0 0;max-width:34rem}
+.post ul{margin:1rem 0 0;padding-left:1.2rem;max-width:34rem}
+.post li{margin-bottom:.4rem}
+.gal{margin-top:5rem}
+.gal h2{margin-bottom:1.2rem}
+.wall{columns:3 14rem;column-gap:.75rem}
+.wall>*{display:block;width:100%;margin:0 0 .75rem;padding:0;border:0;background:none;break-inside:avoid;position:relative}
+.wall button.v{cursor:zoom-in}
+.wall img{display:block;width:100%;height:auto;border-radius:4px}
+.wall .rm{position:absolute;top:.4rem;right:.4rem;width:2rem;height:2rem;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:1.1rem;cursor:pointer}
+dialog{border:0;padding:0;background:none;max-width:min(92vw,44rem);max-height:92vh;overflow:visible}
+dialog::backdrop{background:rgba(20,10,28,.85)}
+dialog img{display:block;max-width:100%;max-height:88vh;margin:auto;border-radius:6px;cursor:zoom-out}
+.sign{margin-top:4rem;font-size:1.4rem}
+.sign span{display:block;color:var(--soft);font-size:1rem;font-style:italic}
+.ed input,.ed textarea,.sf input{display:block;width:100%;margin:0 0 .5rem;padding:.5rem .6rem;font:inherit;color:inherit;background:transparent;border:1px solid var(--soft);border-radius:4px}
+.ed textarea{font-size:1.05rem;line-height:1.5}
+.sf input.big{font-size:1.8rem;font-weight:800;font-family:"Bricolage Grotesque",sans-serif}
+.ed.post{border-top:1px solid var(--line);padding:1rem 0;max-width:34rem}
+.ed .hint{font-size:.9rem;color:var(--soft);margin:0 0 .5rem}
+.ed .del{font-size:.95rem;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:4px;padding:.3rem .7rem;cursor:pointer}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper)}
+#bar[hidden]{display:none}
+#bar button,#bar label{font-size:1rem;padding:.45rem .9rem;border-radius:999px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+#bar .go{background:var(--butter);font-weight:800}
+#bar input{display:none}
+#msg{font-size:.95rem;margin-left:auto}
+</style>
+</head>
+<body>
+<main>
+<div class="text"><h1>Eleven months of us</h1><p class="lede">A small corner of the internet that’s only about you. I’ll keep adding to it.</p><p class="song"><a href="https://www.youtube.com/results?search_query=it+might+be+you+stephen+bishop" target="_blank" rel="noopener noreferrer">♪ Play “It Might Be You”</a></p></div>
+<figure class="hero"><img src="photos/hero.jpg" alt="The two of us smiling at each other, with a bouquet of flowers"></figure>
+<div class="text"><ul class="dots" aria-label="Eleven of twelve months completed"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul><p class="dotnote">Month eleven, and the twelfth is the one that makes it a year.</p><h2>Entries</h2><details class="post" open><summary>Happy 11 Month  <span class="when">12/14/26</span></summary><p>I knew way back to the year 2024 that we clicked on a common thread. Then our conversation went longer for nights. When we reattached our threads together, and talked much deeper, I knew you’re the one I prayed for. </p><p>Somewhere along the way the talking turned into us. I still like that it began with “you fw brent?”</p></details><details class="post"><summary>What I love about you <span class="when">a short list (this is an understatement) </span></summary><p>- Your weird personality. It lifts my spirits every single time.
+- Your laugh.
+- Your way of yapping. I could listen to it all day.
+- How dedicated you are to the things you love.
+- That you’re kind, and still firm about what you believe in.
+-P.S ang hirap mag dagdag ng code sa personal ko na lang sasabihin.
+- Most of all, how much you love me.</p></details><details class="post"><summary>The 1975 <span class="when">something I learned</span></summary><p>As we got closer, I found out how much you love The 1975. It’s one of my favorite things to know about you, because of how much you relate to that band. I wish we could watch them perform live. </p><p>Your love for yellow. At first it’s kinda meh for me, since I came from a yellow school, my eyes weren’t captivated by that shade. Then you, the most beautiful shade of yellow was when I’m with you.</p></details><details class="post"><summary>Month eleven <span class="when">this month</span></summary><p>Eleven months ago I didn’t know how much I’d look forward to one name lighting up my life. Now it’s the best part of most days. I love you so much, Cassei</p><p>I wanted to give you something that doesn’t scroll away, so I made you a place to keep the things I should say out loud more often.</p><p>Thank you for the last eleven months. I’d happily do them again.</p></details><details class="post"><summary>Month twelve <span class="when">coming soon</span></summary><p>One more month and it’s a full year. I’m already planning something for it, and I am so excited for our Baguio trip.</p></details></div>
+<section class="gal"><h2>Us, in pictures</h2><div class="wall"><button type="button" class="v"><img src="photos/photo-01.jpg" alt="The two of us in the sun, making silly faces" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-02.jpg" alt="Sitting together under a ceiling of fairy lights" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-03.jpg" alt="A photo booth strip, goofy poses" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-04.jpg" alt="Out for dinner, close together" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-05.jpg" alt="A cozy selfie on the sofa" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-06.jpg" alt="Leaning on each other at a restaurant" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-07.jpg" alt="You with a bouquet, eyes closed and smiling" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-08.jpg" alt="Looking at each other in front of a Starry Night print" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-09.jpg" alt="Dressed in black, me making a face" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-10.jpg" alt="A close-up selfie, me winking and you pouting" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-11.jpg" alt="You asleep in the back of the car" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-12.jpg" alt="Cuddled up, laughing" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-13.jpg" alt="A mirror selfie, you in pink pajamas" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-14.jpg" alt="Four quick webcam shots of us" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-15.jpg" alt="A night out, me giving a thumbs up" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-16.jpg" alt="A photo of the two of us" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-17.jpg" alt="A photo of the two of us" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-18.jpg" alt="A photo of the two of us" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-19.jpg" alt="A photo of the two of us" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-20.jpg" alt="A photo of the two of us" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-21.jpg" alt="A photo of the two of us" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-22.jpg" alt="A photo of the two of us" loading="lazy"></button><button type="button" class="v"><img src="photos/photo-23.jpg" alt="A photo of the two of us" loading="lazy"></button></div></section>
+<p class="sign">Happy eleven months, Cassei.<span>Yours, always</span></p>
+</main>
+<dialog id="lb" aria-label="Photo"><img alt=""></dialog>
+<script>
+var lb=document.getElementById('lb'),big=lb.querySelector('img');
+document.querySelectorAll('.wall button').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');big.src=i.src;big.alt=i.alt;if(lb.showModal)lb.showModal();});});
+lb.addEventListener('click',function(){lb.close();});
+</script>
+</body>
+</html>
